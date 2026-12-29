@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17142b">
-<title>Two Clocks, One Story — Three Acts</title>
-  <script type="module" crossorigin src="./assets/index-Bs8puOd5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-GAalyKpJ.css">
+<title>Two Clocks, One Story — 3D First Person</title>
+  <script type="module" crossorigin src="./assets/index-CO3DYM9o.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_Qf3TWQ.css">
 </head>
 <body>
 <div id="app">
-  <canvas id="game" aria-label="Three-act storybook game"></canvas>
+  <canvas id="game" aria-label="Three-act first-person 3D storybook game"></canvas>
+  <div id="crosshair" class="crosshair" hidden aria-hidden="true"><span></span></div>
+  <div id="lookPrompt" hidden></div>
 
   <header id="hud" hidden>
     <div class="hud-main">
@@ -93,7 +95,7 @@
   <section id="photoOverlay" hidden>
     <div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
     <p id="photoCaption">Frame the moment</p>
-    <div class="photo-actions"><button id="shutterBtn" type="button">Take picture</button><button id="photoCancel" type="button">Cancel</button></div>
+    <div class="photo-actions"><button id="flipBtn" type="button">Flip: selfie / scene</button><button id="shutterBtn" type="button">Take picture</button><button id="photoCancel" type="button">Cancel</button></div>
   </section>
 
   <section id="completeOverlay" class="overlay" hidden>
