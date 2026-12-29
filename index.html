@@ -3,56 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14162b">
-<title>Two Clocks, One Story — New Game</title>
-  <script type="module" crossorigin src="./assets/index-BDZiKc8A.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CeIvfs-t.css">
+<meta name="theme-color" content="#17142b">
+<title>Two Clocks, One Story — Three Acts</title>
+  <script type="module" crossorigin src="./assets/index-Bs8puOd5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-GAalyKpJ.css">
 </head>
 <body>
 <div id="app">
-  <canvas id="world" aria-label="Explorable 3D world"></canvas>
+  <canvas id="game" aria-label="Three-act storybook game"></canvas>
 
   <header id="hud" hidden>
     <div class="hud-main">
-      <div id="chapterTitle">Two Clocks</div>
-      <div id="objectiveChip"><span id="nowLabel">NOW</span> <span id="objectiveText"></span> <span id="objectiveProg"></span></div>
+      <div id="actTitle">Act I</div>
+      <div id="objectiveChip"><span id="nowLabel">NOW</span> <span id="objectiveText"></span></div>
+      <div id="jarChip" hidden><span id="jarLabel">China Savings Jar</span><span class="jar-track"><span id="jarFill"></span></span><span id="jarCount">0/105</span></div>
     </div>
     <nav class="hud-actions">
       <button id="langBtn" type="button">EN · RU</button>
       <button id="listBtn" type="button">Our list</button>
       <button id="albumBtn" type="button">Album</button>
+      <button id="musicBtn" type="button">Music on</button>
       <button id="menuBtn" type="button">Menu</button>
     </nav>
   </header>
 
+  <section id="taskPanel" hidden aria-label="Current tasks">
+    <div id="taskPanelHead"><strong id="taskPanelTitle">Today</strong><span id="taskSideLabel"></span></div>
+    <div id="taskList"></div>
+  </section>
+
   <div id="controls" hidden>
-    <div id="stick" aria-label="Move joystick"><div id="stickKnob"></div></div>
+    <div id="stick" aria-label="Move"><div id="stickKnob"></div></div>
     <div class="action-col">
       <button id="photoBtn" type="button">Take photo</button>
-      <button id="interactBtn" type="button" disabled>Interact</button>
-      <button id="findBtn" type="button">Find next</button>
+      <button id="switchBtn" type="button">Switch: Lee</button>
+      <button id="actionBtn" type="button">Interact</button>
     </div>
   </div>
-  <div id="lookHint" hidden>Drag to look · WASD / joystick to walk</div>
+  <div id="lookHint" hidden></div>
 
   <main id="menuOverlay" class="overlay">
     <section class="card menu-card">
-      <p class="kicker">LEE · SCOTLAND &nbsp;—&nbsp; YULIA · IRKUTSK</p>
+      <p class="kicker">LEE · SCOTLAND — YULIA · IRKUTSK</p>
       <h1>Two Clocks,<br>One Story</h1>
       <p class="sub" lang="ru">Двое часов — одна история</p>
-      <p>A brand-new explorable game made from the preview build. Walk Lee’s Scotland home, street and shore, and Yulia’s snowy Irkutsk, call each other across eight hours, take photos, collect keepsakes, and finish the list they never finished.</p>
-      <p class="small">The airport meeting at the end is imagined in-story, like the preview. No timers, no fail state — just their list, item by item.</p>
+      <p id="menuBlurb">A three-act remake. Act I: a parody Viking march where both armies win by staying together. Act II: ordinary days, odd jobs, coins into the China Savings Jar, and video calls that close the distance. Act III: an imagined Beijing arrivals reunion — Yulia scanning the crowd for one dark jacket and one battered backpack.</p>
+      <p class="small" id="menuNote">The final meeting is imagined in-story, like the preview. No timers, no fail state — just their list, finished one small moment at a time.</p>
       <div class="menu-buttons">
         <button id="continueBtn" type="button" hidden></button>
         <button id="newBtn" type="button">New game</button>
+        <button id="menuLangBtn" type="button">EN · RU</button>
+        <button id="storyModeBtn" type="button">Story mode</button>
         <button id="howBtn" type="button">How to play</button>
         <button id="menuListBtn" type="button">Our list</button>
         <button id="menuAlbumBtn" type="button">Photo album</button>
       </div>
       <div id="howPanel" hidden>
-        <p><strong>Walk:</strong> joystick on touch, WASD / arrows on keyboard. Drag the scene to look. Walk to a glowing ring, then tap <em>Interact</em> (or press E). Tap <em>Find next</em> if you want the camera to turn toward the next step.</p>
-        <p><strong>Photo:</strong> stand in a marked photo spot and tap Take photo. Pictures stay in this browser’s album.</p>
-        <p><strong>No WebGL?</strong> A story mode uses illustrated scenes with the same objectives as buttons.</p>
+        <p><strong>Move:</strong> joystick on touch, WASD / arrows on keyboard. Tap or click glowing storybook props. Press <em>Interact</em> (E / Space) for the next step, <em>Switch</em> (Q) to change person or squad, <em>Take photo</em> (F) at marked moments.</p>
+        <p><strong>Act I:</strong> walk both squads to their flags, stand back to back in the centre for the shield combo, then march the twin peace shields to the gate.</p>
+        <p><strong>Act II:</strong> split screen — Lee earns coins for the China Savings Jar, Yulia tends her flat and travel list. Finish a day, then stay for the call.</p>
+        <p><strong>Act III:</strong> move Yulia and sweep the crowd with your pointer, mirror or arrow keys. Spot Lee, walk to him, take the photo, walk out together.</p>
+        <p><strong>Story mode:</strong> the same beats as friendly buttons — no walking needed, and no WebGL required anywhere in this game.</p>
       </div>
       <p id="saveNote" class="small"></p>
     </section>
@@ -68,10 +79,7 @@
   <section id="dialogue" hidden aria-live="polite">
     <div class="dialogue-head">
       <div id="speakerAvatar">Y</div>
-      <div>
-        <div id="speakerName"></div>
-        <div id="dialogueSub" class="small"></div>
-      </div>
+      <div><div id="speakerName"></div><div id="dialogueSub" class="small"></div></div>
       <button id="dialogueClose" type="button">Close</button>
     </div>
     <div id="dialogueText"></div>
@@ -83,13 +91,9 @@
   </section>
 
   <section id="photoOverlay" hidden>
-    <div class="frame-corner tl"></div><div class="frame-corner tr"></div>
-    <div class="frame-corner bl"></div><div class="frame-corner br"></div>
+    <div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
     <p id="photoCaption">Frame the moment</p>
-    <div class="photo-actions">
-      <button id="shutterBtn" type="button">Take picture</button>
-      <button id="photoCancel" type="button">Cancel</button>
-    </div>
+    <div class="photo-actions"><button id="shutterBtn" type="button">Take picture</button><button id="photoCancel" type="button">Cancel</button></div>
   </section>
 
   <section id="completeOverlay" class="overlay" hidden>
@@ -98,16 +102,15 @@
       <h2 id="completeTitle"></h2>
       <p id="completeText"></p>
       <p id="completeKeepsake" class="keepsake-line"></p>
-      <button id="nextChapterBtn" type="button">Continue exploring</button>
+      <button id="nextChapterBtn" type="button">Continue</button>
     </section>
   </section>
 
   <section id="fallback" hidden>
-    <img id="fallbackImg" alt="">
     <div id="fallbackCard">
       <h2 id="fallbackTitle"></h2>
       <p id="fallbackObjective"></p>
-      <div id="fallbackButtons"></div>
+      <div id="fallbackActions"></div>
       <p class="small">Story mode — every step is a button, no walking needed.</p>
     </div>
   </section>
